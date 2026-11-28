@@ -14,9 +14,11 @@ import { skillsById } from '@/data/skills'
 export default function App() {
   return (
     <div className="nfo-document">
-      <Navigation />
-      <main id="content">
+      <aside className="nfo-sidebar">
         <Header />
+        <Navigation />
+      </aside>
+      <main id="content">
         <Outlet />
       </main>
     </div>

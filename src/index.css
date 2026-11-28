@@ -27,9 +27,6 @@ html[data-theme="dark"] { color-scheme: dark; }
 }
 
 .nfo-nav {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -62,6 +59,63 @@ html[data-theme="dark"] { color-scheme: dark; }
   padding-block: 0.25rem;
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.nfo-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 52rem) {
+  .nfo-document {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 25rem);
+    align-items: start;
+    gap: clamp(3rem, 8vw, 8rem);
+    width: min(100% - 4rem, 90rem);
+    padding-top: 4rem;
+  }
+
+  .nfo-sidebar {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 2rem;
+    align-items: stretch;
+  }
+
+  .nfo-document > main {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .nfo-nav {
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-block: 1rem;
+    border-top: 1px dashed currentColor;
+  }
+
+  .nfo-nav ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .nfo-nav li + li::before {
+    content: none;
+  }
+
+  .nfo-header {
+    text-align: left;
+    padding-block: 0 2rem;
+  }
+
+  .nfo-logo {
+    margin-inline: 0;
+    font-size: clamp(10px, 1.55vw, 24px);
+  }
 }
 
 .nfo-nav a:hover,
