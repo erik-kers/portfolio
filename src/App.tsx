@@ -25,7 +25,7 @@ export default function App() {
   )
 }
 
-function Description() {
+export function About() {
   return (
     <section className="nfo-section" aria-labelledby="about">
       <h2 id="about">About</h2>
@@ -57,7 +57,7 @@ export function Projects({ skill }: { skill?: string }) {
   )
 }
 
-function Resume() {
+export function Resume() {
   return (
     <section className="nfo-section" aria-labelledby="resume">
       <h2 id="resume">Résumé</h2>
@@ -71,14 +71,5 @@ function Resume() {
         {education.map(entry => <ResumeCard key={entry.id} {...entry} />)}
       </ul>
     </section>
-  )
-}
-
-export function Home() {
-  return (
-    <>
-      <Description />
-      <Resume />
-    </>
   )
 }
